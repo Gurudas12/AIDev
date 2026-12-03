@@ -7,6 +7,17 @@ import { urls } from '../../src/data/urls';
 import { users } from '../../src/data/users';
 
 test.describe('Login', () => {
+  test('Login form displays the required controls', async ({
+    auth,
+    loginPage,
+  }) => {
+    await auth.openLogin();
+
+    await expect(loginPage.username).toBeVisible();
+    await expect(loginPage.password).toBeVisible();
+    await expect(loginPage.loginButton).toBeVisible();
+  });
+
   test('Standard user can log in successfully', async ({
     auth,
     inventoryPage,
